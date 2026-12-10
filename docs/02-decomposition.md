@@ -96,35 +96,53 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 | Kode | Fitur Wajib (sama dengan README bagian 5) |
 |---|---|
-| FW1 | `<isi>` |
-| FW2 | `<isi>` |
-| FW3 | `<isi>` |
+| FW1 | Status meja (kosong, makan, bayar sebagian, lunas) |
+| FW2 | Pesanan per meja |
+| FW3 | Pisah tagihan per orang dengan pembayaran bertahap |
+| FW4 | Pindah atau gabung meja tanpa item hilang atau terbayar dua kali |
 
-### 5.2 Pohon masalah
-
-Ganti label di bawah ini. Tambah node sesuai kebutuhan; jumlah di kerangka ini adalah batas minimum.
+### Pohon masalah
 
 ```mermaid
 flowchart TD
-    R["isi: masalah utama dengan kalimatmu"]
-    R --> A["1. isi"]
-    R --> B["2. isi"]
-    R --> C["3. isi"]
-    A --> A1["1.1 isi"]
-    A --> A2["1.2 isi"]
-    A1 --> A11["1.1.1 isi"]
-    B --> B1["2.1 isi"]
-    B --> B2["2.2 isi"]
-    B1 --> B11["2.1.1 isi"]
-    C --> C1["3.1 isi"]
-    C --> C2["3.2 isi"]
-    C1 --> C11["3.1.1 isi"]
+  R["Saat jam ramai (makan siang dan malam akhir pekan), pemilik, kasir, dan pelanggan rombongan di kedai mie ayam dan bakso rugi waktu dan uang karena catatan pesanan dan pembayaran tersebar di nota kertas yang terpisah-pisah"]
+
+  A["A. Pencatatan pesanan sering meleset"]
+  B["B. Pembayaran terpisah memakan waktu"]
+  C["C. Meja sulit dipantau"]
+
+  R --> A
+  R --> B
+  R --> C
+
+  A1["A1. Pesanan tambahan tidak masuk nota utama"]
+  A2["A2. Satu item tercatat dua kali di tagihan"]
+  A --> A1
+  A --> A2
+  A1a["A1a. FW2 Pesanan per meja: setiap item masuk satu daftar milik mejanya"]
+  A1 --> A1a
+
+  B1["B1. Kasir menghitung ulang pesanan tiap orang"]
+  B2["B2. Kasir menghitung sambil melayani antrean"]
+  B --> B1
+  B --> B2
+  B1a["B1a. FW3 Pisah tagihan per orang dengan pembayaran bertahap"]
+  B1 --> B1a
+
+  C1["C1. Meja dikira sudah lunas atau kosong padahal belum"]
+  C2["C2. Catatan tertinggal saat rombongan berpindah"]
+  C --> C1
+  C --> C2
+  C1a["C1a. FW1 Status meja: kosong, makan, bayar sebagian, lunas"]
+  C1 --> C1a
+  C2a["C2a. FW4 Pindah atau gabung meja tanpa item hilang atau terbayar dua kali"]
+  C2 --> C2a
 ```
 
-### 5.3 Bukti setiap cabang tingkat 1
+### Bukti dari data lapangan
 
-| Cabang tingkat 1 | Bukti dari `01` |
-|---|---|
-| 1. `<isi>` | `<isi: kode N atau T, dan kejadiannya>` |
-| 2. `<isi>` | `<isi>` |
-| 3. `<isi>` | `<isi>` |
+| Cabang | Bukti dari `01` | FW pada cabang ini |
+|---|---|---|
+| A. Pencatatan pesanan sering meleset | N1-P3 (2 es teh Rp10.000 tidak masuk tagihan), N2-P3 (bakso dan es jeruk Rp22.000 di kertas terpisah), N3-P3 (es teh tercatat dua kali) | FW2 |
+| B. Pembayaran terpisah memakan waktu | N1-P1 (10–12 menit), N2-P1 (sekitar 12 menit sambil melayani antrean), N3-P1 (8–10 menit), N3-P5 (sekitar 9 menit) | FW3 |
+| C. Meja sulit dipantau | N1-P4 (meja 2 dikira sudah bayar), N2-P4 (meja 5 dikira sudah bayar), N1-P2, N2-P2, N3-P2 (catatan tertinggal saat pindah atau gabung) | FW1, FW4 |
