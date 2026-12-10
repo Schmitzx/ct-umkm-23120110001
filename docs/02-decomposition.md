@@ -9,7 +9,7 @@
 
 Satu pohon masalah dalam Mermaid (`flowchart TD`) yang memenuhi semua aturan ini:
 
-- [ ] **Akar (tingkat 0): tepat 1 node**, berisi masalah utama kasusmu dengan kalimatmu sendiri yang **menyebut siapa yang rugi dan kapan** (sama dengan README bagian 2, baris "kalimatku").
+- [ ] **Akar (tingkat 0): tepat 1 node**, R["Pemilik dan kasir kedai rugi saat rombongan membayar sendiri-sendiri lalu pindah atau gabung meja di jam ramai, karena item yang sudah dan belum dibayar tidak terlacak."]
 - [ ] **Tingkat 1: minimal 3 node.**
 - [ ] **Setiap node tingkat 1 punya minimal 2 anak** di tingkat 2.
 - [ ] **Setiap cabang tingkat 1 turun sampai tingkat 3** di minimal satu jalurnya.
@@ -107,35 +107,35 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 flowchart TD
   R["Saat jam ramai (makan siang dan malam akhir pekan), pemilik, kasir, dan pelanggan rombongan di kedai mie ayam dan bakso rugi waktu dan uang karena catatan pesanan dan pembayaran tersebar di nota kertas yang terpisah-pisah"]
 
-  A["A. Pencatatan pesanan sering meleset"]
-  B["B. Pembayaran terpisah memakan waktu"]
-  C["C. Meja sulit dipantau"]
+  A["1. Pencatatan pesanan sering meleset"]
+  B["2. Pembayaran terpisah memakan waktu"]
+  C["3. Meja sulit dipantau"]
 
   R --> A
   R --> B
   R --> C
 
-  A1["A1. Pesanan tambahan tidak masuk nota utama"]
-  A2["A2. Satu item tercatat dua kali di tagihan"]
+  A1["1.1 Pesanan tambahan tidak masuk nota utama"]
+  A2["1.2 Satu item tercatat dua kali di tagihan"]
   A --> A1
   A --> A2
-  A1a["A1a. FW2 Pesanan per meja: setiap item masuk satu daftar milik mejanya"]
+  A1a["1.1.1 Masukkan setiap item ke satu daftar milik mejanya (FW2)"]
   A1 --> A1a
 
-  B1["B1. Kasir menghitung ulang pesanan tiap orang"]
-  B2["B2. Kasir menghitung sambil melayani antrean"]
+  B1["2.1 Kasir menghitung ulang pesanan tiap orang"]
+  B2["2.2 Kasir menghitung sambil melayani antrean"]
   B --> B1
   B --> B2
-  B1a["B1a. FW3 Pisah tagihan per orang dengan pembayaran bertahap"]
+  B1a["2.1.1 Pisah tagihan per orang dengan pembayaran bertahap (FW3)"]
   B1 --> B1a
 
-  C1["C1. Meja dikira sudah lunas atau kosong padahal belum"]
-  C2["C2. Catatan tertinggal saat rombongan berpindah"]
+  C1["3.1 Meja dikira sudah lunas atau kosong padahal belum"]
+  C2["3.2 Catatan tertinggal saat rombongan berpindah"]
   C --> C1
   C --> C2
-  C1a["C1a. FW1 Status meja: kosong, makan, bayar sebagian, lunas"]
+  C1a["3.1.1 Tampilkan status meja: kosong, makan, bayar sebagian, lunas (FW1)"]
   C1 --> C1a
-  C2a["C2a. FW4 Pindah atau gabung meja tanpa item hilang atau terbayar dua kali"]
+  C2a["3.2.1 Pindah atau gabung meja tanpa item hilang atau terbayar dua kali (FW4)"]
   C2 --> C2a
 ```
 
@@ -143,6 +143,6 @@ flowchart TD
 
 | Cabang | Bukti dari `01` | FW pada cabang ini |
 |---|---|---|
-| A. Pencatatan pesanan sering meleset | N1-P3 (2 es teh Rp10.000 tidak masuk tagihan), N2-P3 (bakso dan es jeruk Rp22.000 di kertas terpisah), N3-P3 (es teh tercatat dua kali) | FW2 |
-| B. Pembayaran terpisah memakan waktu | N1-P1 (10–12 menit), N2-P1 (sekitar 12 menit sambil melayani antrean), N3-P1 (8–10 menit), N3-P5 (sekitar 9 menit) | FW3 |
-| C. Meja sulit dipantau | N1-P4 (meja 2 dikira sudah bayar), N2-P4 (meja 5 dikira sudah bayar), N1-P2, N2-P2, N3-P2 (catatan tertinggal saat pindah atau gabung) | FW1, FW4 |
+| 1. Pencatatan pesanan sering meleset | N1-P3 (2 es teh Rp10.000 tidak masuk tagihan), N2-P3 (bakso dan es jeruk Rp22.000 di kertas terpisah), N3-P3 (es teh tercatat dua kali) | FW2 |
+| 2. Pembayaran terpisah memakan waktu | N1-P1 (10–12 menit), N2-P1 (sekitar 12 menit sambil melayani antrean), N3-P1 (8–10 menit), N3-P5 (sekitar 9 menit) | FW3 |
+| 3. Meja sulit dipantau | N1-P4 (meja 2 dikira sudah bayar), N2-P4 (meja 5 dikira sudah bayar), N1-P2, N2-P2, N3-P2 (catatan tertinggal saat pindah atau gabung) | FW1, FW4 |

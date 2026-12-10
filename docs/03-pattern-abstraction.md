@@ -128,44 +128,54 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 | Kode | Pola | Hitungan ("x dari y") | Bukti | Akibat untuk desain |
 |---|---|---|---|---|
-| P1 | `<isi>` | `<isi>` | `<isi: kode N atau T>` | `<isi: FW, atribut, atau aturan>` |
-| P2 | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| P3 | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
+| P1 | Rombongan yang bayar sendiri-sendiri selalu dihitung ulang manual oleh kasir, dan prosesnya memakan waktu. | 4 dari 4 kejadian bayar terpisah dihitung ulang manual. Lama prosesnya 8 sampai 12 menit. Diceritakan oleh 3 dari 3 narasumber. | N1-P1, N2-P1, N3-P1, N3-P5 | Setiap item pesanan menyimpan siapa pembayarnya (`dibayarOleh`). Tagihan per orang dan sisa tagihan dihitung otomatis dari daftar item (FW3). |
+| P2 | Tagihan meleset karena tambahan tidak masuk nota utama atau item tercatat dua kali. | 3 dari 3 narasumber menceritakan tagihan yang meleset (selisih Rp5.000 sampai Rp22.000). Penyebabnya: 2 dari 3 tambahan tidak masuk nota utama, 1 dari 3 tercatat dua kali. | N1-P3, N2-P3, N3-P3 | Semua item, termasuk tambahan, masuk satu daftar pesanan milik mejanya. Total dihitung dari daftar, tidak dicatat di kertas terpisah (FW2). |
+| P3 | Saat pelanggan pindah atau gabung meja setelah memesan, catatan tidak ikut pindah. | 3 dari 3 narasumber menceritakan kejadian ini. Di 3 dari 3 kejadian, kasir harus memeriksa lebih dari satu nota atau memastikan pesanan tidak tercampur. | N1-P2, N2-P2, N3-P2 | Item menempel ke meja lewat `mejaId`. Pindah atau gabung meja berarti mengganti `mejaId` item beserta status bayarnya, sehingga item tidak hilang dan tidak terbayar dua kali (FW4). |
+| P4 | Meja dikira sudah bayar atau lunas padahal belum. | 2 dari 2 narasumber staf (N1, N2) menceritakan kejadian ini, masing-masing 1 kejadian. | N1-P4, N2-P4 | Status meja diturunkan dari kondisi item, bukan dari ingatan atau ada tidaknya nota di meja (FW1). |
+| P5 | Perkiraan waktu tunggu meja lebih pendek dari kenyataan. | 3 dari 3 narasumber: perkiraan 10 sampai 15 menit, kenyataan 18 sampai 20 menit. | N1-P5, N2-P5, N3-P4 | `waktuMulai` dan `jumlahOrang` per meja disimpan untuk menghitung rata-rata lama makan (Tantangan Bonus). |
 
 ### 5.2 Model data
 
-Diagram (dianjurkan). Ganti nama entitas dan atribut:
-
 ```mermaid
 erDiagram
-    ENTITAS_A ||--o{ ENTITAS_B : "isi hubungan"
-    ENTITAS_A {
-        string kodeA PK
-        string atribut2
-        int atribut3
+    MEJA ||--o{ PESANAN : "memuat"
+    MEJA {
+        string id PK
+        string nama
+        string status
+        int jumlahOrang
+        string waktuMulai
     }
-    ENTITAS_B {
-        string kodeB PK
-        string kodeA
-        date atribut3
+    PESANAN {
+        string id PK
+        string mejaId
+        string menu
+        int harga
+        int jumlah
+        string dibayarOleh
     }
 ```
 
-Hubungan antarentitas (satu kalimat): `<isi>`
+Hubungan antarentitas (satu kalimat): satu meja memuat nol sampai banyak pesanan, dan setiap pesanan terhubung ke tepat satu meja lewat `pesanan.mejaId = meja.id`.
 
 | Entitas | Atribut | Tipe | Contoh nilai | Dipakai oleh |
 |---|---|---|---|---|
-| `<isi>` | `<isi>` (PK) | `<isi>` | `<isi>` | `<isi: FW, Bonus, atau pola>` |
-| `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` (PK) | `<isi>` | `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
+| MEJA | `id` (PK) | teks | `M1` | FW1, FW2, FW4, P3 |
+| MEJA | `nama` | teks | `Meja 1` | FW1 |
+| MEJA | `status` | teks | `bayar_sebagian` (pilihan: `kosong`, `makan`, `bayar_sebagian`, `lunas`; dihitung dari pesanan) | FW1, P4 |
+| MEJA | `jumlahOrang` | angka | `5` | Bonus, P5 |
+| MEJA | `waktuMulai` | teks (jam) | `19:05` | Bonus, P5 |
+| PESANAN | `id` (PK) | teks | `P007` | FW2, FW4 |
+| PESANAN | `mejaId` | teks | `M1` | FW2, FW4, P3 |
+| PESANAN | `menu` | teks | `Mie ayam` | FW2, FW3, P2 |
+| PESANAN | `harga` | angka | `15000` | FW3, P2 |
+| PESANAN | `jumlah` | angka | `2` | FW2, FW3, P2 |
+| PESANAN | `dibayarOleh` | teks | `Orang 1` (kosong = belum dibayar) | FW1, FW3, FW4, P1 |
 
 ### 5.3 Yang sengaja diabaikan
 
 | Hal | Alasan (tunjuk data, pola, atau FW) |
 |---|---|
-| `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` |
+| Metode pembayaran (tunai, QRIS, transfer) dan kembalian | Tidak ada satu pun dari 15 jawaban di `01` yang menyebut masalah di metode bayar. Masalahnya di item mana yang sudah dan belum dibayar (P1, FW3). |
+| Stok bahan dan ketersediaan menu | Tidak muncul di 15 jawaban `01` dan tidak dibaca FW1 sampai FW4. |
+| Nama dan identitas pelanggan | FW3 cukup memakai label `Orang 1`, `Orang 2`. Menghindari data pribadi di repo publik. |

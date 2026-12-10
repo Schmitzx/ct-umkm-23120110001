@@ -143,7 +143,7 @@ Jalur A: wawancara 3 narasumber (N1 pemilik, N2 kasir/pelayan, N3 pelanggan romb
 
 ### 5.2 Sumber dan izin
 
-Data berasal dari wawancara langsung yang saya lakukan sendiri dengan tiga orang. Wawancara direkam suara dengan izin lisan yang diucapkan di awal rekaman. Rekaman disimpan di luar repo, tidak diunggah, dan akan dihapus setelah nilai keluar. Jawaban ditulis ulang dengan kode N1 sampai N3, tanpa nama, nomor HP, alamat, atau foto. Nama kedai tidak ditulis sesuai kesepakatan dengan narasumber.
+Data berasal dari wawancara lewat telepon yang saya lakukan sendiri dengan tiga orang. Wawancara direkam suara dengan izin lisan yang diucapkan di awal rekaman. Rekaman disimpan di luar repo, tidak diunggah, dan akan dihapus setelah nilai keluar. Jawaban ditulis ulang dengan kode N1 sampai N3, tanpa nama, nomor HP, alamat, atau foto. Nama kedai tidak ditulis sesuai kesepakatan dengan narasumber.
 
 ### 5.3A Narasumber
 
@@ -151,7 +151,7 @@ Data berasal dari wawancara langsung yang saya lakukan sendiri dengan tiga orang
 
 | Peran | Hubungan | Cara dan lama | Izin |
 |---|---|---|---|
-| Pemilik kedai mie ayam dan bakso (usaha 4 tahun, 3 karyawan, pencatatan nota kertas dan buku tulis) | [ngobrol dengan saya] | [telepon], menit | Izin lisan di awal rekaman: direkam, dipakai untuk tugas kuliah, nama tidak ditulis |
+| Pemilik kedai mie ayam dan bakso (usaha 4 tahun, 3 karyawan, pencatatan nota kertas dan buku tulis) | Teman kenalan keluarga | Telepon, 7 menit | Izin lisan di awal rekaman: direkam, dipakai untuk tugas kuliah, nama tidak ditulis |
 
 | Kode | Pertanyaan | Jawaban ringkas |
 |---|---|---|
@@ -169,7 +169,7 @@ Kutipan langsung (N1-K):
 
 | Peran | Hubungan | Cara dan lama | Izin |
 |---|---|---|---|
-| Kasir/pelayan kedai mie ayam dan bakso (bekerja 1 tahun 6 bulan: mencatat pesanan, melayani, menerima pembayaran) | [ngobrol dengan saya] | [telepon], [menit] | Izin lisan di awal rekaman: direkam, dipakai untuk tugas kuliah, nama tidak ditulis |
+| Kasir/pelayan kedai mie ayam dan bakso (bekerja 1 tahun 6 bulan: mencatat pesanan, melayani, menerima pembayaran) | Teman kenalan keluarga | Telepon, 4 menit | Izin lisan di awal rekaman: direkam, dipakai untuk tugas kuliah, nama tidak ditulis |
 
 | Kode | Pertanyaan | Jawaban ringkas |
 |---|---|---|
@@ -187,7 +187,7 @@ Kutipan langsung (N2-K):
 
 | Peran | Hubungan | Cara dan lama | Izin |
 |---|---|---|---|
-| Pelanggan yang sering makan berombongan (2–3 kali seminggu, biasanya bersama teman atau rekan) | [ngobrol dengan saya] | [telepon], [menit] | Izin lisan di awal rekaman: direkam, dipakai untuk tugas kuliah, nama tidak ditulis |
+| Pelanggan yang sering makan berombongan (2-3 kali seminggu, biasanya bersama teman atau rekan) | keluarga | Telepon, 5 menit | Izin lisan di awal rekaman: direkam, dipakai untuk tugas kuliah, nama tidak ditulis |
 
 | Kode | Pertanyaan | Jawaban ringkas |
 |---|---|---|

@@ -8,7 +8,7 @@ Repo ini harus **Public** dengan nama `ct-umkm-<NIM>`, supaya dosen bisa membuka
 |---|---|
 | NIM | `23120110001` |
 | Nama panggilan (opsional) | `iam` |
-| Repo | `https://github.com/<isi: Schmithzx>/ct-umkm-23120110001` |
+| Repo | `https://github.com/Schmitzx/ct-umkm-23120110001` |
 
 ## 2. Kasus
 
@@ -31,9 +31,9 @@ Jalur yang saya pilih: `narasumber`
 
 | Kode | Siapa (peran, tanpa nama) | Hubungan dengan kasus | Rencana (cara, minggu) | Realisasi |
 |---|---|---|---|---|
-| N1 | `pemilik kedai mie ayam atau bakso` | `UMKM sejenis kasus saya` | `tatap muka, PTS−4>` | `belum` |
-| N2 | `kasir atau pelayan kedai` | `orang yang mencatat dan menagih di meja` | `tatap muka,PTS−4` | `belum` |
-| N3 | `pelanggan yang sering datang berombongan` | `pengalaman bayar terpisah atau pindah meja` | `tatap muka, PTS−4` | `belum` |
+| N1 | `pemilik kedai mie ayam atau bakso` | `UMKM sejenis kasus saya` | `telepon, 7 menit, PTS−4` | `selesai` |
+| N2 | `kasir atau pelayan kedai` | `orang yang mencatat dan menagih di meja` | `telepon, 4 menit,PTS−4` | `selesai` |
+| N3 | `pelanggan yang sering datang berombongan` | `pengalaman bayar terpisah atau pindah meja` | `telepon, 5 menit, PTS−4` | `selesai` |
 
 Kalau memilih jalur transaksi, isi satu baris saja: kode `T`, sumber catatan (misalnya buku nota pemilik), rencana pengambilan, realisasi.
 
@@ -200,10 +200,10 @@ Semua angka adalah **batas bawah** ("minimal"), kecuali durasi video dan ukuran 
 
 | | |
 |---|---|
-| Tool AI yang saya pakai | `<isi: nama tool>` |
-| Saya pakai untuk | `<isi: misalnya menyusun pertanyaan wawancara, mengecek pseudocode, menulis kode awal FW2>` |
-| Tidak saya pakai untuk | `<isi: misalnya mengarang jawaban narasumber atau data transaksi>` |
-| Jumlah entri journal / kesalahan AI ditemukan | `<isi: misalnya 6 entri / 3 kesalahan>` |
+| Tool AI yang saya pakai | `<claude>` |
+| Saya pakai untuk | `<bantu AI di repo ini: pemetaan FW, pertanyaan wawancara, draf 02 dan 03 yang kamu sesuaikan.>` |
+| Tidak saya pakai untuk | `<membuat kesalahan>` |
+| Jumlah entri journal / kesalahan AI ditemukan | `<isi:>` |
 
 Pernyataan: `<isi: satu atau dua kalimatmu sendiri bahwa kamu memahami isi repo ini dan bisa menjelaskannya tanpa AI>`
 
