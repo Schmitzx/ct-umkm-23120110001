@@ -137,104 +137,74 @@ Perhatikan: temuan awal hanya menyebut apa yang terlihat. Menghitung dan menyimp
 
 Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang diperiksa dosen. Jangan menghapus judul ini dan jangan menambah bagian baru sesudahnya.
 
-### 5.1 Jalur yang dipilih
+### 5.1 Jalur
 
-`<isi: A (narasumber) atau B (transaksi)>`
+Jalur A: wawancara 3 narasumber (N1 pemilik, N2 kasir/pelayan, N3 pelanggan rombongan). Setiap narasumber ditanya 5 kejadian nyata yang terakhir dialami, ditambah 1 kutipan langsung.
 
 ### 5.2 Sumber dan izin
 
-`<isi: dari mana data didapat, kapan secara relatif (misalnya PTS−4), bagaimana caranya, izin yang diberikan>`
+Data berasal dari wawancara langsung yang saya lakukan sendiri dengan tiga orang. Wawancara direkam suara dengan izin lisan yang diucapkan di awal rekaman. Rekaman disimpan di luar repo, tidak diunggah, dan akan dihapus setelah nilai keluar. Jawaban ditulis ulang dengan kode N1 sampai N3, tanpa nama, nomor HP, alamat, atau foto. Nama kedai tidak ditulis sesuai kesepakatan dengan narasumber.
 
-### 5.3A Narasumber (hapus bagian ini kalau memakai Jalur B)
+### 5.3A Narasumber
 
-#### N1
+**N1**
 
-| | |
-|---|---|
-| Peran | `<isi: misalnya pemilik, karyawan, pelanggan tetap>` |
-| Hubungan dengan kasus | `<isi: jenis usahanya dan kenapa relevan dengan kasusmu>` |
-| Cara dan lama | `<isi: tatap muka / telepon / chat, berapa menit>` |
-| Izin | `<isi: ya (lisan) / ya (tertulis di chat)>` |
+| Peran | Hubungan | Cara dan lama | Izin |
+|---|---|---|---|
+| Pemilik kedai mie ayam dan bakso (usaha 4 tahun, 3 karyawan, pencatatan nota kertas dan buku tulis) | [ngobrol dengan saya] | [telepon], menit | Izin lisan di awal rekaman: direkam, dipakai untuk tugas kuliah, nama tidak ditulis |
 
-| No | Pertanyaan | Jawaban ringkas |
+| Kode | Pertanyaan | Jawaban ringkas |
 |---|---|---|
-| 1 | `<isi>` | `<isi>` |
-| 2 | `<isi>` | `<isi>` |
-| 3 | `<isi>` | `<isi>` |
-| 4 | `<isi>` | `<isi>` |
-| 5 | `<isi>` | `<isi>` |
+| N1-P1 | Kapan terakhir ada rombongan yang bayarnya sendiri-sendiri? | Sabtu, 5 Des 2026, sekitar 19.00. Rombongan 6 orang. Pesanan dicatat per meja, jadi kasir menghitung ulang pesanan tiap orang. Pembayaran sekitar 10–12 menit. |
+| N1-P2 | Kapan terakhir ada pelanggan yang pindah atau gabung meja padahal sudah memesan? | Minggu, 6 Des 2026, sekitar 13.00. 2 pelanggan meja 3 bergabung ke 3 pelanggan meja 4. Catatan tidak langsung dipindah, sebagian pesanan tercatat di meja 3 dan sebagian di meja 4. Diselesaikan dengan memeriksa nota satu per satu. |
+| N1-P3 | Kapan terakhir ada item yang terlewat ditagih atau tertagih dua kali? | Jumat, 4 Des 2026, sekitar 12.30. Tambahan 2 es teh (Rp10.000) disampaikan langsung ke pelayan, tidak dicatat di nota awal, jadi tidak masuk tagihan. Selisih diketahui sore hari saat mencocokkan nota dan uang kas. Tidak ditagihkan kembali. |
+| N1-P4 | Kapan terakhir ada meja yang dikira sudah kosong atau lunas padahal belum? | Sabtu, 5 Des 2026, sekitar 20.00. Pelanggan meninggalkan meja 2, pelayan mengira sudah bayar, kasir menemukan nota belum dibayar (masih di kasir). Pemilik meminta pelayan memastikan status bayar sebelum meja dibersihkan. |
+| N1-P5 | Kapan terakhir ada rombongan yang harus menunggu meja kosong? | Minggu, 6 Des 2026, sekitar 12.15. Rombongan 5 orang, sebagian besar meja terpakai. Perkiraan tunggu 15 menit, kenyataannya sekitar 18 menit di depan kedai. Perkiraan didasarkan pada kondisi pelanggan yang sedang makan. |
 
-Kutipan langsung: "`<isi>`"
+Kutipan langsung (N1-K):
 
-#### N2
+> “Kalau lagi ramai, yang paling bikin repot itu pesanan tambahan sama pembayaran yang harus dipisah. Kadang nota harus dicek satu-satu lagi.”
 
-| | |
-|---|---|
-| Peran | `<isi>` |
-| Hubungan dengan kasus | `<isi>` |
-| Cara dan lama | `<isi>` |
-| Izin | `<isi>` |
+**N2**
 
-| No | Pertanyaan | Jawaban ringkas |
+| Peran | Hubungan | Cara dan lama | Izin |
+|---|---|---|---|
+| Kasir/pelayan kedai mie ayam dan bakso (bekerja 1 tahun 6 bulan: mencatat pesanan, melayani, menerima pembayaran) | [ngobrol dengan saya] | [telepon], [menit] | Izin lisan di awal rekaman: direkam, dipakai untuk tugas kuliah, nama tidak ditulis |
+
+| Kode | Pertanyaan | Jawaban ringkas |
 |---|---|---|
-| 1 | `<isi>` | `<isi>` |
-| 2 | `<isi>` | `<isi>` |
-| 3 | `<isi>` | `<isi>` |
-| 4 | `<isi>` | `<isi>` |
-| 5 | `<isi>` | `<isi>` |
+| N2-P1 | Kapan terakhir ada rombongan yang bayarnya sendiri-sendiri? | Sabtu, 5 Des 2026, sekitar 19.30. Rombongan 7 orang. Pesanan ada di satu nota per meja, kasir menanyakan ulang pesanan masing-masing. Pembayaran sekitar 12 menit sambil melayani pelanggan lain yang mengantre. |
+| N2-P2 | Kapan terakhir ada pelanggan yang pindah atau gabung meja padahal sudah memesan? | Senin, 7 Des 2026, sekitar 13.15. 2 pelanggan pindah dari meja 1 ke meja 3 menyusul teman. Pesanan sudah di nota meja 1, perpindahan hanya disampaikan lisan. Saat bayar, kasir memeriksa dua nota. |
+| N2-P3 | Kapan terakhir ada item yang terlewat ditagih atau tertagih dua kali? | Selasa, 8 Des 2026, sekitar 12.45. Tambahan 1 bakso dan 1 es jeruk (Rp22.000) dicatat di kertas terpisah saat ramai, tidak masuk nota utama. Ketahuan saat pelanggan bertanya kenapa tagihan lebih rendah dari pesanan. Kasir menghitung ulang. |
+| N2-P4 | Kapan terakhir ada meja yang dikira sudah kosong atau lunas padahal belum? | Rabu, 9 Des 2026, sekitar 13.00. Pelanggan meja 5 pergi, kasir mengira sudah bayar karena tidak ada nota di meja. Nota ternyata masih di dekat tempat pemesanan. Pelayan menghubungi pelanggan yang masih di sekitar kedai untuk menyelesaikan pembayaran. |
+| N2-P5 | Kapan terakhir ada rombongan yang harus menunggu meja kosong? | Minggu, 6 Des 2026, sekitar 12.30. Rombongan 4 orang. Kasir memperkirakan 10 menit, kenyataannya sekitar 20 menit. Selama menunggu kasir beberapa kali memeriksa meja yang mulai kosong. |
 
-Kutipan langsung: "`<isi>`"
+Kutipan langsung (N2-K):
 
-#### N3
+> “Kalau meja pindah atau pesanan tambah, kita harus ingat lagi catatan sebelumnya. Apalagi kalau lagi ramai, takut ada yang kelewat.”
 
-| | |
-|---|---|
-| Peran | `<isi>` |
-| Hubungan dengan kasus | `<isi>` |
-| Cara dan lama | `<isi>` |
-| Izin | `<isi>` |
+**N3**
 
-| No | Pertanyaan | Jawaban ringkas |
+| Peran | Hubungan | Cara dan lama | Izin |
+|---|---|---|---|
+| Pelanggan yang sering makan berombongan (2–3 kali seminggu, biasanya bersama teman atau rekan) | [ngobrol dengan saya] | [telepon], [menit] | Izin lisan di awal rekaman: direkam, dipakai untuk tugas kuliah, nama tidak ditulis |
+
+| Kode | Pertanyaan | Jawaban ringkas |
 |---|---|---|
-| 1 | `<isi>` | `<isi>` |
-| 2 | `<isi>` | `<isi>` |
-| 3 | `<isi>` | `<isi>` |
-| 4 | `<isi>` | `<isi>` |
-| 5 | `<isi>` | `<isi>` |
+| N3-P1 | Kapan terakhir makan berombongan di kedai mie ayam atau bakso? Berapa orang dan bagaimana cara bayarnya? | Jumat, 4 Des 2026, sekitar 19.00. Bersama 5 teman (6 orang), bayar sendiri-sendiri. Kasir memeriksa nota dan menanyakan pesanan tiap orang. Pembayaran sekitar 8–10 menit. |
+| N3-P2 | Kapan terakhir rombonganmu pindah atau gabung meja setelah memesan? | Sabtu, 5 Des 2026, sekitar 18.30. Datang bersama 3 teman di meja 2. Setelah memesan, 2 teman lain datang dan mereka bergabung ke meja 3. Sudah diberi tahu ke pelayan, tetapi saat bayar kasir perlu memastikan pesanan awal dan tambahan tidak tercampur dengan meja lain. |
+| N3-P3 | Kapan terakhir tagihanmu salah? | Minggu, 6 Des 2026, sekitar 13.00. Makan bersama 3 teman. 1 es teh tercatat dua kali (selisih Rp5.000). Disadari saat memeriksa nota sebelum bayar, kasir memperbaiki jumlah. |
+| N3-P4 | Kapan terakhir menunggu meja kosong? Berapa lama? | Minggu, 6 Des 2026, sekitar 12.30. Bersama 4 teman (5 orang). Pelayan memperkirakan 10 menit, kenyataannya sekitar 18 menit. Selama menunggu tidak ada informasi pasti meja mana yang kosong lebih dulu. |
+| N3-P5 | Kapan terakhir meminta bayar terpisah dari teman? Berapa lama prosesnya di kasir? | Senin, 7 Des 2026, sekitar 19.00. Bersama 4 teman (5 orang). Kasir menghitung ulang pesanan dari nota yang ada. Proses sekitar 9 menit, tidak ada kesalahan nominal setelah dicek ulang. |
 
-Kutipan langsung: "`<isi>`"
+Kutipan langsung (N3-K):
 
-### 5.3B Transaksi (hapus bagian ini kalau memakai Jalur A)
-
-Ganti judul kolom sesuai kasusmu. Minimal 5 kolom; tambah kolom kalau perlu.
-
-| Kode | `<kolom 1>` | `<kolom 2>` | `<kolom 3>` | `<kolom 4>` | `<kolom 5>` |
-|---|---|---|---|---|---|
-| T01 | | | | | |
-| T02 | | | | | |
-| T03 | | | | | |
-| T04 | | | | | |
-| T05 | | | | | |
-| T06 | | | | | |
-| T07 | | | | | |
-| T08 | | | | | |
-| T09 | | | | | |
-| T10 | | | | | |
-| T11 | | | | | |
-| T12 | | | | | |
-| T13 | | | | | |
-| T14 | | | | | |
-| T15 | | | | | |
-| T16 | | | | | |
-| T17 | | | | | |
-| T18 | | | | | |
-| T19 | | | | | |
-| T20 | | | | | |
+> “Sebenarnya kalau makan bareng itu gampang, cuma pas bayar sendiri-sendiri kadang harus nunggu karena kasir hitung pesanan satu-satu.”
 
 ### 5.4 Temuan awal
 
-| Kode | Temuan | Bukti |
-|---|---|---|
-| TA1 | `<isi>` | `<isi: kode N atau T>` |
-| TA2 | `<isi>` | `<isi>` |
-| TA3 | `<isi>` | `<isi>` |
+**TA1.** Pada rombongan yang minta bayar sendiri-sendiri, kasir menghitung ulang pesanan tiap orang dan prosesnya tercatat 8 sampai 12 menit. Bukti: N1-P1, N2-P1, N3-P1, N3-P5, N3-K.
+
+**TA2.** Pesanan tambahan yang tidak masuk nota utama atau tercatat dobel membuat tagihan meleset sebesar Rp5.000 sampai Rp22.000. Bukti: N1-P3, N2-P3, N3-P3, N1-K, N2-K.
+
+**TA3.** Saat pelanggan pindah atau gabung meja, catatan tidak ikut pindah dan nota harus dicek satu per satu. Meja juga pernah dikira sudah bayar padahal belum, dan perkiraan waktu tunggu meja (10–15 menit) lebih pendek dari waktu tunggu sebenarnya (18–20 menit). Bukti: N1-P2, N2-P2, N3-P2, N1-P4, N2-P4, N1-P5, N2-P5, N3-P4.
