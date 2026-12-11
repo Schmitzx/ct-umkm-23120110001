@@ -146,8 +146,8 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 | Fase | Jumlah entri | Kesalahan AI dikoreksi (kode entri) | Pilar CT yang tercakup |
 |---|---|---|---|
-| PTS | `1` | `belum ada` | `<Decomposition` |
-| PAS | `<isi>` | `<isi>` | `<isi>` |
+| PTS | 5 | J02, J03, J04, J05 | Decomposition, Pattern Recognition, Abstraction, Algorithm Design |
+| PAS | belum, diisi setelah `v-pts` | belum | belum |
 
 ### Fase PTS
 
@@ -161,7 +161,7 @@ Salin blok di bawah ini untuk setiap entri. Nomori berurutan (J01, J02, dan sete
 
 **Prompt:**
 
-> ini untuk Panduan untuk project PTS dan PAS , jadi kalian nanti memilih 1 Siswa = 1 Use Case di https://docs.google.com/spreadsheets/d/1W6dv_5iuedsFP8qsuIQWr8M7HrCU8sJ-gEUTK7B7EUc/edit?usp=sharing , isi NIM dan Nama kalian di kolom J dan K.
+> ini untuk Panduan untuk project PTS dan PAS , jadi kalian nanti memilih 1 Siswa = 1 Use Case di {...} , isi NIM dan Nama kalian di kolom J dan K.
 
 >dosen said untuk project ini individu, karena saya ingin dari kalian semua bisa berkembang secara personal, mengingat perkembangan teknologi yang cepat, kalau ga di asah dari sekarang pasti kesulitan bersaing di dunia kerja / industry kedepannya. kalian bisa gunakan AI versi yang terbaik yang kalian punya
 
@@ -174,6 +174,78 @@ Salin blok di bawah ini untuk setiap entri. Nomori berurutan (J01, J02, dan sete
 **Koreksi & alasan:** Tidak ada yang perlu dikoreksi. Saya memeriksa dua hal. Pertama, header spreadsheet: kolom D berjudul Mandatory Feature (MVP) dan kolom E berjudul Bonus Challange, sesuai dugaan AI. Kedua, saya menghitung sendiri koma di luar kurung pada teks kolom D: ada 3 koma, jadi ada 4 butir, sama dengan FW1 sampai FW4. Hasilnya dipakai di README.md bagian 5 (commit b6cd0f2).
 
 **Pilar CT:** Decomposition
+
+#### J02 · Menyusun pertanyaan wawancara
+
+**Tanggal:** 21 November 2026, minggu PTS−4
+
+**Tujuan:** Menyusun pertanyaan wawancara untuk 3 narasumber (pemilik, kasir atau pelayan, pelanggan) di `docs/01-data-lapangan.md`.
+
+**Prompt:**
+
+> (tool AI: Claude) gass lanjut sesi 02
+
+**Ringkasan jawaban AI:** AI memberi dua set pertanyaan, satu untuk pemilik dan kasir, satu untuk pelanggan, lengkap dengan pertanyaan susulan. Dua di antaranya (pertanyaan 4 untuk pemilik dan kasir, pertanyaan 5 untuk pelanggan) berbentuk "bagaimana biasanya", bukan kejadian yang sudah terjadi.
+
+**Penilaian saya:** kurang
+
+**Koreksi & alasan:** `docs/01-data-lapangan.md` bagian 2.1 meminta pertanyaan tentang kejadian spesifik yang sudah terjadi, bukan kebiasaan atau pendapat. Pertanyaan awal yang bermasalah: SALIN KEDUA PERTANYAAN AWAL DARI CHAT. Saya mengubah semua pertanyaan menjadi berawalan "Kapan terakhir ...". Bukti: bandingkan pertanyaan awal tadi dengan N1-P4, N2-P4, dan N3-P5 di tabel 5.3A `docs/01-data-lapangan.md`, commit d6c9d0d.
+
+**Pilar CT:** Pattern Recognition
+
+#### J03 · Draf pohon masalah
+
+**Tanggal:** 10 Desember 2026, minggu PTS−3
+
+**Tujuan:** Menyusun pohon masalah Mermaid untuk `docs/02-decomposition.md`.
+
+**Prompt:**
+
+> (tool AI: Claude)  kalo sudah aman gas lanjut sesi 3
+
+**Ringkasan jawaban AI:** AI membuat pohon dengan 3 cabang tingkat 1, masing-masing 2 anak, dan FW1 sampai FW4 masing-masing di satu node. Tanda FW ditulis tanpa kurung (misalnya `A1a. FW2 Pesanan per meja: ...`), dan kalimat akar berbeda dari README bagian 2.
+
+**Penilaian saya:** kurang
+
+**Koreksi & alasan:** `docs/02-decomposition.md` bagian 1 meminta tanda `(FW...)` dan akar yang sama dengan README bagian 2, baris "kalimatku". Saya memperbaiki tanda FW menjadi `(FW2)` dan seterusnya, dan menyamakan kalimat akar dengan README. Bukti: bandingkan node di commit c13f002 (versi awal) dengan commit perbaikan HASH_COMMIT_PERBAIKAN.
+
+**Pilar CT:** Decomposition
+
+#### J04 · Draf pola dan model data
+
+**Tanggal:** 10 Desember 2026, minggu PTS−2
+
+**Tujuan:** Menyusun pola, model data, dan hal yang diabaikan untuk `docs/03-pattern-abstraction.md`.
+
+**Prompt:**
+
+> (tool AI: Claude) ini isi 01 02 lanjut 03 gas [lampiran: isi docs/01 dan docs/02]
+
+**Ringkasan jawaban AI:** AI membuat tabel pola dengan hitungan "x dari y", dua entitas (meja dan pesanan), dan tiga hal yang diabaikan. Draf pertama memakai urutan bagian sendiri dan tabel entitas tanpa kolom "Contoh nilai" dan "Dipakai oleh".
+
+**Penilaian saya:** kurang
+
+**Koreksi & alasan:** `docs/03-pattern-abstraction.md` bagian 1 (5.2) mewajibkan setiap atribut punya tipe, contoh nilai, dan "dipakai oleh" FW, Bonus, atau pola, dengan bagian 5.1 Pola, 5.2 Model data, 5.3 Yang sengaja diabaikan. Saya memakai versi yang mengikuti template. Bukti: bandingkan kolom tabel entitas di draf awal dengan template bagian 5.2, dan lihat hasilnya di commit HASH_COMMIT_03.
+
+**Pilar CT:** Abstraction
+
+#### J05 · Draf flowchart dan pseudocode
+
+**Tanggal:** 11 Desember 2026, minggu PTS−1
+
+**Tujuan:** Menyusun flowchart dan pseudocode FW1 sampai FW4 untuk `docs/04-algorithm.md`.
+
+**Prompt:**
+
+> (tool AI: Claude)  oke udah lanjut ke docs 4 gas
+
+**Ringkasan jawaban AI:** AI membuat flowchart, pseudocode, kasus tepi, dan uji tangan untuk FW1 sampai FW4. Pada FW4, flowchart punya keputusan "banyak pesanan dan total tagihan sama dengan sebelum?" dengan cabang "Tidak" yang membatalkan perubahan.
+
+**Penilaian saya:** kurang
+
+**Koreksi & alasan:** Versi kedua draf yang saya pakai (mengikuti template) tidak memuat keputusan itu. Saya memeriksa alasannya dengan contoh: pesanan P1 (Rp30.000) dan P2 (Rp18.000) ada di meja M1, lalu P1 dipindah ke meja M2. Sebelum: 2 pesanan, total 48.000. Sesudah: 2 pesanan, total 48.000. Yang berubah hanya `mejaId` P1, jadi keputusan itu selalu bernilai "Ya" dan cabang "Tidak" tidak pernah tercapai. Pemeriksaan total tagihan sebelum dan sesudah pindah dijadikan kasus uji di `05-testing.md`. Bukti: bandingkan teks draf FW4 pertama (saya simpan dari chat) dengan FW4 di commit HASH_COMMIT_04.
+
+**Pilar CT:** Algorithm Design
 
 ### Fase PAS
 

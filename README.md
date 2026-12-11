@@ -32,7 +32,7 @@ Jalur yang saya pilih: `narasumber`
 | Kode | Siapa (peran, tanpa nama) | Hubungan dengan kasus | Rencana (cara, minggu) | Realisasi |
 |---|---|---|---|---|
 | N1 | `pemilik kedai mie ayam atau bakso` | `UMKM sejenis kasus saya` | `telepon, 7 menit, PTS−4` | `selesai` |
-| N2 | `kasir atau pelayan kedai` | `orang yang mencatat dan menagih di meja` | `telepon, 4 menit,PTS−4` | `selesai` |
+| N2 | `kasir atau pelayan kedai` | `orang yang mencatat dan menagih di meja` | `telepon, 4 menit, PTS−4` | `selesai` |
 | N3 | `pelanggan yang sering datang berombongan` | `pengalaman bayar terpisah atau pindah meja` | `telepon, 5 menit, PTS−4` | `selesai` |
 
 Kalau memilih jalur transaksi, isi satu baris saja: kode `T`, sumber catatan (misalnya buku nota pemilik), rencana pengambilan, realisasi.
@@ -200,12 +200,12 @@ Semua angka adalah **batas bawah** ("minimal"), kecuali durasi video dan ukuran 
 
 | | |
 |---|---|
-| Tool AI yang saya pakai | `<claude>` |
-| Saya pakai untuk | `<bantu AI di repo ini: pemetaan FW, pertanyaan wawancara, draf 02 dan 03 yang kamu sesuaikan.>` |
-| Tidak saya pakai untuk | `<membuat kesalahan>` |
-| Jumlah entri journal / kesalahan AI ditemukan | `<isi:>` |
+| Tool AI yang saya pakai | Claude (claude.ai) |
+| Saya pakai untuk | memetakan Fitur Wajib, menyusun pertanyaan wawancara, merapikan catatan wawancara menjadi tabel di docs/01, serta menyusun draf pohon masalah, pola, model data, dan algoritma yang saya periksa dan sesuaikan dengan aturan template dan data saya |
+| Tidak saya pakai untuk | mengarang jawaban narasumber atau data lapangan |
+| Jumlah entri journal / kesalahan AI ditemukan | 5 entri / 4 kesalahan |
 
-Pernyataan: `<isi: satu atau dua kalimatmu sendiri bahwa kamu memahami isi repo ini dan bisa menjelaskannya tanpa AI>`
+Pernyataan: Saya memahami isi repo ini dan bisa menjelaskan data, pohon masalah, model data, dan algoritmanya dengan kata-kata saya sendiri tanpa AI.
 
 ## 12. Privasi
 
