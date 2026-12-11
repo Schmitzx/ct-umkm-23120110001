@@ -141,50 +141,230 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 Salin blok FW di bawah ini sekali untuk setiap FW. Nomori kasus tepi berurutan di seluruh file (K1, K2, dan seterusnya). Uji tangan ditulis sekali saja, di bagian paling bawah.
 
-### FW1 · `<isi: nama fitur>`
+### FW1 · Status meja (kosong, makan, bayar sebagian, lunas)
 
-**Input:** `<isi: nama atribut dari 03 dan tipenya>`
-**Output:** `<isi: hasil dan pesan galat>`
+**Input:** `mejaId` (teks, sama dengan `meja.id`) dan semua `pesanan` dengan `pesanan.mejaId` yang sama (atribut `dibayarOleh`).
+**Output:** `meja.status` (teks): `kosong`, `makan`, `bayar_sebagian`, atau `lunas`. Status dihitung dari pesanan, tidak diketik manual.
 
 **Flowchart**
 
 ```mermaid
 flowchart TD
-    S(["Mulai"]) --> I["isi: baca input"]
-    I --> D1{"isi: keputusan?"}
-    D1 -- "Ya" --> A1["isi: langkah"]
-    D1 -- "Tidak" --> A2["isi: langkah"]
-    A1 --> X(["Selesai"])
-    A2 --> X
+    S(["Mulai"]) --> I["Baca mejaId"]
+    I --> A["daftar ← semua pesanan dengan pesanan.mejaId = mejaId; jumlahDibayar ← banyak pesanan di daftar yang dibayarOleh tidak kosong"]
+    A --> D1{"daftar kosong?"}
+    D1 -- "Ya" --> K["status ← kosong"]
+    D1 -- "Tidak" --> D2{"jumlahDibayar sama dengan banyak daftar?"}
+    D2 -- "Ya" --> L["status ← lunas"]
+    D2 -- "Tidak" --> D3{"jumlahDibayar lebih dari 0?"}
+    D3 -- "Ya" --> B["status ← bayar_sebagian"]
+    D3 -- "Tidak" --> M["status ← makan"]
+    K --> O["meja.status ← status"]
+    L --> O
+    B --> O
+    M --> O
+    O --> X(["Selesai"])
 ```
 
 **Pseudocode**
 
 ```text
-NAMA_PROSES(input)
-  isi
+HITUNG_STATUS(mejaId)
+  daftar ← semua pesanan dengan pesanan.mejaId = mejaId
+  jumlahDibayar ← banyak pesanan di daftar yang dibayarOleh tidak kosong
+  JIKA daftar kosong MAKA
+    status ← "kosong"
+  SELAIN ITU JIKA jumlahDibayar = banyak daftar MAKA
+    status ← "lunas"
+  SELAIN ITU JIKA jumlahDibayar > 0 MAKA
+    status ← "bayar_sebagian"
+  SELAIN ITU
+    status ← "makan"
+  meja[mejaId].status ← status
+  KEMBALIKAN status
 ```
 
 **Kasus tepi**
 
 | ID | Kasus | Hasil yang diharapkan | Sumber aturan |
 |---|---|---|---|
-| K1 | `<isi>` | `<isi>` | `<isi>` |
+| K1 | Meja berstatus `lunas` menerima pesanan tambahan yang `dibayarOleh`-nya masih kosong | Status turun otomatis menjadi `bayar_sebagian` | FW1; pola P4 (N1-P4, N2-P4: meja dikira sudah bayar padahal belum) |
+| K2 | Meja tanpa satu pun pesanan | Status `kosong` | FW1 |
 
-### FW2 · `<isi: nama fitur>`
+### FW2 · Pesanan per meja
 
-`<isi: salin empat bagian seperti FW1>`
+**Input:** `mejaId` (teks), `menu` (teks), `harga` (angka), `jumlah` (angka).
+**Output:** satu `pesanan` baru di meja itu dengan `dibayarOleh` kosong, `meja.status` terbarui, dan `meja.waktuMulai` terisi kalau ini pesanan pertama di meja kosong. Kalau input tidak valid: galat "Data pesanan tidak valid" dan data tidak berubah.
 
-### FW3 · `<isi: nama fitur>`
+**Flowchart**
 
-`<isi: salin empat bagian seperti FW1>`
+```mermaid
+flowchart TD
+    S(["Mulai"]) --> I["Baca mejaId, menu, harga, jumlah"]
+    I --> D1{"mejaId tidak ada, menu kosong, harga kurang dari 1, atau jumlah kurang dari 1?"}
+    D1 -- "Ya" --> E1["Tampilkan galat: Data pesanan tidak valid"]
+    E1 --> X(["Selesai"])
+    D1 -- "Tidak" --> D2{"HITUNG_STATUS(mejaId) = kosong?"}
+    D2 -- "Ya" --> W["meja.waktuMulai ← jam sekarang"]
+    D2 -- "Tidak" --> P["Buat pesanan baru: id baru, mejaId, menu, harga, jumlah, dibayarOleh kosong"]
+    W --> P
+    P --> V["Simpan pesanan"]
+    V --> T["HITUNG_STATUS(mejaId)"]
+    T --> X
+```
 
-### Uji tangan: FW `<isi: nomor FW yang paling rumit>`
+**Pseudocode**
 
-Input yang dicoba: `<isi>`
+```text
+TAMBAH_PESANAN(mejaId, menu, harga, jumlah)
+  JIKA mejaId tidak ada di daftar meja ATAU menu kosong ATAU harga < 1 ATAU jumlah < 1 MAKA
+    KEMBALIKAN galat "Data pesanan tidak valid"
+  JIKA HITUNG_STATUS(mejaId) = "kosong" MAKA
+    meja[mejaId].waktuMulai ← jam sekarang
+  baru ← pesanan baru dengan id = id baru, mejaId = mejaId, menu = menu,
+         harga = harga, jumlah = jumlah, dibayarOleh = kosong
+  simpan baru
+  HITUNG_STATUS(mejaId)
+  KEMBALIKAN baru
+```
 
-| Langkah | `<variabel 1>` | `<variabel 2>` |
-|---|---|---|
-| `<isi>` | | |
+**Kasus tepi**
 
-Output: `<isi>`
+| ID | Kasus | Hasil yang diharapkan | Sumber aturan |
+|---|---|---|---|
+| K3 | `jumlah` = 0 (atau negatif), atau `menu` kosong | Ditolak dengan galat, tidak ada pesanan baru | FW2; pola P2 (N1-P3, N2-P3, N3-P3: item tercatat salah) |
+| K4 | Pesanan kedua ditambahkan ke meja yang sudah berstatus `makan` | `waktuMulai` tidak berubah, hanya pesanan baru yang bertambah | FW2; Bonus (rata-rata lama makan butuh `waktuMulai` yang benar) |
+
+### FW3 · Pisah tagihan per orang dengan pembayaran bertahap
+
+**Input:** `mejaId` (teks), `pembayar` (teks, label seperti `Orang 1`), `daftarBayar` (daftar pasangan `pesananId` dan `porsi`, `porsi` = berapa porsi dari `pesanan.jumlah` yang dibayar).
+**Output:** `pesanan.dibayarOleh` terisi, `total` yang dibayar `pembayar` itu, `sisa` tagihan meja, dan `meja.status` terbarui. Kalau ada pasangan yang tidak valid: galat "Item tidak valid atau sudah dibayar" dan tidak ada data yang berubah. Pembayaran bisa dilakukan beberapa kali oleh orang berbeda (bertahap).
+
+**Flowchart**
+
+```mermaid
+flowchart TD
+    S(["Mulai"]) --> I["Baca mejaId, pembayar, daftarBayar"]
+    I --> D1{"pembayar kosong atau daftarBayar kosong?"}
+    D1 -- "Ya" --> E1["Tampilkan galat: Isi pembayar dan pilih item"]
+    E1 --> X(["Selesai"])
+    D1 -- "Tidak" --> D2{"Masih ada pasangan yang belum diperiksa?"}
+    D2 -- "Ya" --> D3{"Pasangan tidak valid: pesanan tidak ada, bukan milik mejaId, sudah dibayar, porsi di luar 1 sampai pesanan.jumlah, atau pesananId ganda?"}
+    D3 -- "Ya" --> E2["Tampilkan galat: Item tidak valid atau sudah dibayar"]
+    E2 --> X
+    D3 -- "Tidak" --> D2
+    D2 -- "Tidak" --> T0["total ← 0"]
+    T0 --> D4{"Masih ada pasangan yang belum dibayar?"}
+    D4 -- "Ya" --> D5{"porsi kurang dari pesanan.jumlah?"}
+    D5 -- "Ya" --> SP["Pecah: buat pesanan baru dengan jumlah = pesanan.jumlah - porsi dan dibayarOleh kosong, lalu pesanan.jumlah ← porsi"]
+    D5 -- "Tidak" --> PB["pesanan.dibayarOleh ← pembayar; total ← total + pesanan.harga * pesanan.jumlah"]
+    SP --> PB
+    PB --> D4
+    D4 -- "Tidak" --> SS["sisa ← jumlah harga * jumlah semua pesanan meja ini yang dibayarOleh kosong"]
+    SS --> ST["HITUNG_STATUS(mejaId)"]
+    ST --> O["Tampilkan total dan sisa"]
+    O --> X
+```
+
+**Pseudocode**
+
+```text
+BAYAR(mejaId, pembayar, daftarBayar)
+  JIKA pembayar kosong ATAU daftarBayar kosong MAKA
+    KEMBALIKAN galat "Isi pembayar dan pilih item"
+  sudahDicek ← daftar kosong
+  UNTUK SETIAP (pesananId, porsi) DALAM daftarBayar
+    p ← pesanan dengan pesanan.id = pesananId
+    JIKA p tidak ada ATAU p.mejaId tidak sama dengan mejaId ATAU p.dibayarOleh tidak kosong
+       ATAU porsi < 1 ATAU porsi > p.jumlah ATAU pesananId DALAM sudahDicek MAKA
+      KEMBALIKAN galat "Item tidak valid atau sudah dibayar"
+    tambahkan pesananId ke sudahDicek
+  total ← 0
+  UNTUK SETIAP (pesananId, porsi) DALAM daftarBayar
+    p ← pesanan dengan pesanan.id = pesananId
+    JIKA porsi < p.jumlah MAKA
+      q ← pesanan baru dengan id = id baru, mejaId = p.mejaId, menu = p.menu,
+          harga = p.harga, jumlah = p.jumlah - porsi, dibayarOleh = kosong
+      simpan q
+      p.jumlah ← porsi
+    p.dibayarOleh ← pembayar
+    total ← total + p.harga * p.jumlah
+  sisa ← jumlah dari (pesanan.harga * pesanan.jumlah) semua pesanan dengan
+         pesanan.mejaId = mejaId dan dibayarOleh kosong
+  HITUNG_STATUS(mejaId)
+  KEMBALIKAN total, sisa
+```
+
+**Kasus tepi**
+
+| ID | Kasus | Hasil yang diharapkan | Sumber aturan |
+|---|---|---|---|
+| K5 | `Orang 2` mencoba membayar pesanan yang `dibayarOleh`-nya sudah terisi | Seluruh permintaan ditolak, tidak ada data berubah, tidak ada item terbayar dua kali | FW3; kasus 41 (item tidak boleh terbayar dua kali) |
+| K6 | `porsi` lebih besar dari `pesanan.jumlah` (misalnya 3 dari 2) | Ditolak dengan galat | FW3 |
+| K7 | `pesananId` yang sama muncul dua kali dalam satu `daftarBayar` | Ditolak, total tidak dihitung ganda | FW3; P1 (N1-P1, N2-P1: kasir menghitung ulang pesanan tiap orang) |
+
+### FW4 · Pindah atau gabung meja tanpa item hilang atau terbayar dua kali
+
+**Input:** `daftarPesananId` (daftar `pesanan.id` yang dipindah) dan `mejaTujuan` (teks, sama dengan `meja.id`). Memindahkan semua pesanan satu meja ke meja kosong = pindah meja. Memindahkan ke meja yang sudah berisi = gabung meja.
+**Output:** `pesanan.mejaId` berubah menjadi `mejaTujuan`, `pesanan.dibayarOleh` tidak berubah, dan `meja.status` meja asal dan tujuan dihitung ulang. Kalau input tidak valid: galat dan tidak ada data yang berubah.
+
+**Flowchart**
+
+```mermaid
+flowchart TD
+    S(["Mulai"]) --> I["Baca daftarPesananId dan mejaTujuan"]
+    I --> D1{"daftarPesananId kosong atau mejaTujuan tidak ada?"}
+    D1 -- "Ya" --> E1["Tampilkan galat: Pilih item dan meja tujuan yang valid"]
+    E1 --> X(["Selesai"])
+    D1 -- "Tidak" --> D2{"Ada id yang tidak ditemukan di data pesanan?"}
+    D2 -- "Ya" --> E2["Tampilkan galat: Item tidak ditemukan"]
+    E2 --> X
+    D2 -- "Tidak" --> M["Catat meja asal tiap item, lalu ubah pesanan.mejaId menjadi mejaTujuan; dibayarOleh tidak diubah"]
+    M --> H["HITUNG_STATUS untuk setiap meja asal dan mejaTujuan"]
+    H --> X
+```
+
+**Pseudocode**
+
+```text
+PINDAHKAN(daftarPesananId, mejaTujuan)
+  JIKA daftarPesananId kosong ATAU mejaTujuan tidak ada di daftar meja MAKA
+    KEMBALIKAN galat "Pilih item dan meja tujuan yang valid"
+  UNTUK SETIAP id DALAM daftarPesananId
+    JIKA tidak ada pesanan dengan pesanan.id = id MAKA
+      KEMBALIKAN galat "Item tidak ditemukan"
+  mejaTerdampak ← daftar berisi mejaTujuan
+  UNTUK SETIAP id DALAM daftarPesananId
+    p ← pesanan dengan pesanan.id = id
+    JIKA p.mejaId belum ada di mejaTerdampak MAKA
+      tambahkan p.mejaId ke mejaTerdampak
+    p.mejaId ← mejaTujuan
+  UNTUK SETIAP m DALAM mejaTerdampak
+    HITUNG_STATUS(m)
+  KEMBALIKAN "ok"
+```
+
+**Kasus tepi**
+
+| ID | Kasus | Hasil yang diharapkan | Sumber aturan |
+|---|---|---|---|
+| K8 | Pesanan yang sudah dibayar (`dibayarOleh` terisi) dipindah ke meja tujuan berstatus `makan` | `dibayarOleh` ikut pindah, item tidak bisa ditagih lagi, meja tujuan menjadi `bayar_sebagian` | FW4; P3 (N1-P2, N2-P2, N3-P2) |
+| K9 | `daftarPesananId` kosong | Ditolak dengan galat, tidak ada perubahan | FW4 |
+| K10 | Gabung: semua pesanan meja 3 dipindah ke meja 4 | Meja 3 menjadi `kosong`; banyak pesanan dan total tagihan gabungan meja 3 dan 4 sama dengan sebelum dipindah | FW4; N1-P2 (2 pelanggan meja 3 bergabung ke meja 4) |
+
+### Uji tangan: FW3
+
+Input yang dicoba: meja M1 punya tiga pesanan yang semuanya belum dibayar. P1 Mie ayam, harga 15000, jumlah 2. P2 Bakso, harga 18000, jumlah 1. P3 Es teh, harga 5000, jumlah 2. Total tagihan = 30.000 + 18.000 + 10.000 = 58.000, status awal `makan`.
+
+| Langkah | `total` | `sisa` | `meja.status` |
+|---|---|---|---|
+| Awal: P1, P2, P3 belum dibayar | 0 | 58.000 | makan |
+| `Orang 1` bayar (P2, 1 porsi) dan (P1, 1 porsi). Pemeriksaan: kedua pasangan valid | 0 | 58.000 | makan |
+| (P2, 1): porsi = `jumlah`, P2.`dibayarOleh` ← Orang 1 | 18.000 | - | - |
+| (P1, 1): porsi 1 < `jumlah` 2, dibuat P4 (Mie ayam, jumlah 1, `dibayarOleh` kosong), P1.`jumlah` ← 1, P1.`dibayarOleh` ← Orang 1 | 33.000 | - | - |
+| Hitung sisa: P4 (15.000) + P3 (10.000). Terbayar 2 dari 4 pesanan | 33.000 | 25.000 | bayar_sebagian |
+| `Orang 2` bayar (P4, 1) dan (P3, 2): keduanya valid, porsi = `jumlah`, tidak ada pecah | 25.000 | - | - |
+| Hitung sisa: tidak ada pesanan belum dibayar. Terbayar 4 dari 4 pesanan | 25.000 | 0 | lunas |
+| `Orang 3` mencoba bayar (P2, 1): P2.`dibayarOleh` sudah terisi | - | - | lunas |
+
+Output: `Orang 1` membayar 33.000, `Orang 2` membayar 25.000, jumlahnya 58.000 sama dengan total tagihan. Permintaan `Orang 3` ditolak dan tidak ada data yang berubah.
